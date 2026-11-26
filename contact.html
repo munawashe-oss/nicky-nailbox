@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book / Contact | Nicky's Nail Box</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">Nicky's Nail Box</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Book / Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Book an Appointment</h1>
+        <p>Please send your inspiration picture before your appointment.</p>
+    </section>
+
+    <!-- Contact Content Wrapper -->
+    <section class="contact-container">
+
+        <!-- Info Box -->
+        <div class="contact-info">
+            <h2>Studio Info</h2>
+            <p><strong>Address:</strong> Hyde Park PG, Room 9</p>
+            <p><strong>Phone / WhatsApp:</strong> +91 8437134259</p>
+            <p><strong>Instagram:</strong> <a href="https://instagram.com/nicky_nailbox" target="_blank" style="color: #e84393; text-decoration: none; font-weight: 500;">@nicky_nailbox</a></p>
+            <p><strong>Email:</strong> rwasokanicole8@gmail.com</p>
+            <p><strong>Booking Note:</strong> Send your inspo pic before your appointment.</p>
+        </div>
+
+        <!-- Booking Form Box -->
+        <div class="contact-form-box">
+            <h2>Appointment Request</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Select Service</label>
+                    <select id="service" name="service">
+                        <option value="acrylic-short">Acrylic Set – Short (₹700+)</option>
+                        <option value="acrylic-medium">Acrylic Set – Medium (₹800+)</option>
+                        <option value="acrylic-long">Acrylic Set – Long (₹1,000+)</option>
+                        <option value="acrylic-xl-long">Acrylic Set – Extra Long (₹1,200+)</option>
+                        <option value="acrylic-xxl">Acrylic Set – XXL (₹1,500+)</option>
+                        <option value="toes-no-ext">Toes Without Extension (₹300)</option>
+                        <option value="toes-ext">Toes With Extension (₹500)</option>
+                        <option value="stickon-short">Stick-On – Short (₹600+)</option>
+                        <option value="stickon-medium">Stick-On – Medium (₹700+)</option>
+                        <option value="stickon-long">Stick-On – Long (₹800+)</option>
+                        <option value="stickon-xl">Stick-On – XL (₹1,000+)</option>
+                        <option value="stickon-xxl">Stick-On – XXL (₹1,200+)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="datetime">Preferred Date & Time</label>
+                    <input type="datetime-local" id="datetime" name="datetime" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Design Ideas / Inspo Notes</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Share your design ideas, length/shape preference, and remind us you'll send your inspo pic..."></textarea>
+                </div>
+
+                <button type="submit" class="btn submit-btn">Submit Request</button>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Nicky's Nail Box. Follow us on <a href="https://instagram.com/nicky_nailbox" target="_blank" style="color: #e84393; text-decoration: none;">@nicky_nailbox</a></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
