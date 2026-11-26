@@ -25,6 +25,26 @@ function formatLocalIcsDateTime(dateStr, timeStr, addHours = 0) {
   );
 }
 
+function buildGoogleCalendarLink({ name, contact, service, date, time, notes }) {
+  const dtStart = formatLocalIcsDateTime(date, time, 0);
+  const dtEnd = formatLocalIcsDateTime(date, time, 1);
+  const title = `Nicky NailBox: ${name} (${service})`;
+  const details = [
+    `Client: ${name}`,
+    `Phone / IG: ${contact}`,
+    `Service: ${service}`,
+    `Notes: ${notes}`
+  ].join("\n");
+
+  return (
+    `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+    `&text=${encodeURIComponent(title)}` +
+    `&dates=${dtStart}/${dtEnd}` +
+    `&location=${encodeURIComponent("Hyde Park Pg, Room 9")}` +
+    `&details=${encodeURIComponent(details)}`
+  );
+}
+
 function downloadCalendarReminder({ name, contact, service, date, time, notes }) {
   const dtStart = formatLocalIcsDateTime(date, time, 0);
   const dtEnd = formatLocalIcsDateTime(date, time, 1);
@@ -51,6 +71,11 @@ function downloadCalendarReminder({ name, contact, service, date, time, notes })
     `SUMMARY:${escapeIcsText(summary)}`,
     `LOCATION:${escapeIcsText("Hyde Park Pg, Room 9")}`,
     `DESCRIPTION:${escapeIcsText(description)}`,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:Nail Appointment in 1 hour at Nicky NailBox",
+    "TRIGGER:-PT60M",
+    "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");
@@ -78,6 +103,7 @@ function getBookingData() {
 }
 
 function buildBookingMessage(data) {
+  const gcalUrl = buildGoogleCalendarLink(data);
   return [
     `Hi Nicky NailBox,`,
     ``,
@@ -89,6 +115,9 @@ function buildBookingMessage(data) {
     `Preferred Date: ${data.date}`,
     `Preferred Time: ${data.time}`,
     `Design Notes: ${data.notes}`,
+    ``,
+    `Save to Google Calendar (1-hr reminder):`,
+    `${gcalUrl}`,
     ``,
     `Thank you!`
   ].join("\n");
@@ -166,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Booking Form -> Gmail or WhatsApp + Calendar Reminder (.ics)
+  // 5. Booking Form -> Gmail or WhatsApp + One-Tap Calendar Link
   const bookingForm = document.getElementById("booking-form");
   const whatsappBtn = document.getElementById("whatsapp-booking-btn");
   const confirmationBox = document.getElementById("booking-confirmation");
@@ -191,7 +220,7 @@ document.addEventListener("DOMContentLoaded", () => {
       Service: ${bookingData.service} on <strong>${bookingData.date}</strong> at <strong>${bookingData.time}</strong>.<br />
       <a href="${whatsappUrl}" target="_blank" rel="noopener">Open in WhatsApp</a> •
       <a href="${gmailUrl}" target="_blank" rel="noopener">Open in Gmail</a><br />
-      <button type="button" id="download-ics-btn" class="btn-secondary">Download Calendar Reminder (.ics)</button>
+      <button type="button" id="download-ics-btn" class="btn-secondary">Download 1-Hr Calendar Reminder (.ics)</button>
     `;
     confirmationBox.classList.remove("hidden");
 
