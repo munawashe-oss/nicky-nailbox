@@ -91,11 +91,32 @@ function downloadCalendarReminder({ name, contact, service, date, time, inspoSta
   URL.revokeObjectURL(url);
 }
 
+async function shareInspoPhotoFile(file, clientName) {
+  if (!file) return;
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: "Nicky NailBox Inspo Pic",
+        text: clientName ? `Inspo picture from ${clientName}` : "Nail inspo picture"
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  alert(
+    `Your browser doesn't support direct photo sharing.\n\nPlease tap the '+' or camera icon inside WhatsApp and select "${file.name}" from your gallery!`
+  );
+}
+
 function getBookingData() {
   const inspoInput = document.getElementById("inspo-file");
-  const hasFile = inspoInput && inspoInput.files && inspoInput.files.length > 0;
-  const inspoStatus = hasFile
-    ? `Client selected "${inspoInput.files[0].name}" (attaching photo in chat/email)`
+  const file = inspoInput && inspoInput.files && inspoInput.files[0] ? inspoInput.files[0] : null;
+  const inspoStatus = file
+    ? `Client selected "${file.name}" (sending photo right after this message)`
     : "No inspo picture uploaded";
 
   return {
@@ -105,7 +126,7 @@ function getBookingData() {
     date: document.getElementById("appt-date").value,
     time: document.getElementById("appt-time").value,
     inspoStatus,
-    hasFile
+    file
   };
 }
 
@@ -156,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.min = new Date().toISOString().split("T")[0];
   }
 
-  // 3. Automatic image extension & folder fallback so your 10 work photos load reliably
+  // 3. Automatic image extension & folder fallback
   document.querySelectorAll(".gallery-item img").forEach((img) => {
     const fallbacks = (img.dataset.fallbacks || "")
       .split(",")
@@ -171,13 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Inspo Photo Picker & Thumbnail Preview
+  // 4. Inspo Photo Picker, Preview & One-Tap Share
   const inspoFileInput = document.getElementById("inspo-file");
   const inspoPlaceholder = document.getElementById("inspo-placeholder");
   const inspoPreviewWrap = document.getElementById("inspo-preview-wrap");
   const inspoPreviewImg = document.getElementById("inspo-preview-img");
   const inspoFileName = document.getElementById("inspo-file-name");
   const removeInspoBtn = document.getElementById("remove-inspo-btn");
+  const shareInspoBtn = document.getElementById("share-inspo-btn");
 
   if (inspoFileInput) {
     inspoFileInput.addEventListener("change", () => {
@@ -192,6 +214,16 @@ document.addEventListener("DOMContentLoaded", () => {
         inspoPreviewWrap.classList.remove("hidden");
       };
       reader.readAsDataURL(file);
+    });
+  }
+
+  if (shareInspoBtn) {
+    shareInspoBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const file = inspoFileInput && inspoFileInput.files ? inspoFileInput.files[0] : null;
+      const clientName = document.getElementById("client-name")?.value.trim();
+      shareInspoPhotoFile(file, clientName);
     });
   }
 
@@ -231,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Booking Form -> WhatsApp or Gmail + Calendar Reminder
+  // 6. Booking Form -> WhatsApp or Gmail + Photo Share + Calendar Reminder
   const bookingForm = document.getElementById("booking-form");
   const whatsappBtn = document.getElementById("whatsapp-booking-btn");
   const confirmationBox = document.getElementById("booking-confirmation");
@@ -251,18 +283,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const whatsappUrl = `https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent(messageBody)}`;
 
-    const attachReminder = bookingData.hasFile
-      ? `<br /><strong>Tip:</strong> Tap the paperclip/attach icon in ${channel === "whatsapp" ? "WhatsApp" : "Gmail"} to send your selected inspo photo!`
+    const photoSection = bookingData.file
+      ? `<div style="margin: 10px 0;">
+           <strong>Step 2 — Send Your Inspo Photo:</strong><br />
+           <button type="button" id="confirm-share-photo-btn" class="btn-primary btn-xs">Send "${bookingData.file.name}" Now</button>
+         </div>`
       : "";
 
     confirmationBox.innerHTML = `
       <strong>Booking summary ready for ${bookingData.name}!</strong><br />
-      Service: ${bookingData.service} on <strong>${bookingData.date}</strong> at <strong>${bookingData.time}</strong>.${attachReminder}<br />
+      Service: ${bookingData.service} on <strong>${bookingData.date}</strong> at <strong>${bookingData.time}</strong>.
+      ${photoSection}
       <a href="${whatsappUrl}" target="_blank" rel="noopener">Open in WhatsApp</a> •
       <a href="${gmailUrl}" target="_blank" rel="noopener">Open in Gmail</a><br />
-      <button type="button" id="download-ics-btn" class="btn-secondary">Download 1-Hr Calendar Reminder (.ics)</button>
+      <button type="button" id="download-ics-btn" class="btn-secondary" style="margin-top: 8px;">Download 1-Hr Calendar Reminder (.ics)</button>
     `;
     confirmationBox.classList.remove("hidden");
+
+    const confirmShareBtn = document.getElementById("confirm-share-photo-btn");
+    if (confirmShareBtn && bookingData.file) {
+      confirmShareBtn.addEventListener("click", () =>
+        shareInspoPhotoFile(bookingData.file, bookingData.name)
+      );
+    }
 
     const icsBtn = document.getElementById("download-ics-btn");
     if (icsBtn) {
