@@ -3,166 +3,138 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicky NailBox | Custom Nail Studio</title>
+  <title>Nicky NailBox | Nail Studio</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <span class="badge">@nicky_nailbox</span>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Hyde Park Pg, Room 9</span>
       <h1>Nicky NailBox</h1>
-      <p>Custom Acrylic Sets, Toes &amp; Stick-On Nails</p>
-      <p class="location">
-        <span id="salon-address">Hyde Park Pg, Room 9</span>
-        <button type="button" id="copy-address-btn" class="copy-btn">Copy Address</button>
-        • Tel: <a href="tel:8437134259">8437134259</a>
-      </p>
-      <nav class="top-nav">
-        <a href="#services">Services &amp; Pricing</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#booking">Book Appointment</a>
-      </nav>
+      <p class="subtitle">Custom Acrylics, Gel Toes &amp; Stick-On Sets</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">Book Appointment</a>
+        <a href="#menu" class="btn-secondary">Pricing Menu</a>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- SERVICES & PRICING -->
-    <section id="services" class="card">
-      <h2>Services &amp; Pricing</h2>
-      <p class="section-sub">All prices in Indian Rupees (₹). "+" indicates starting price depending on nail art/design.</p>
-
+    <!-- Pricing Menu -->
+    <section id="menu" class="card">
+      <h2>Services &amp; Pricing (INR)</h2>
       <div class="menu-grid">
-        <div class="menu-category">
-          <h3>Acrylic Set</h3>
-          <ul class="price-list">
-            <li><span>Short</span> <strong>₹700+</strong></li>
-            <li><span>Medium</span> <strong>₹800+</strong></li>
-            <li><span>Long</span> <strong>₹1k+</strong></li>
-            <li><span>Extra Long</span> <strong>₹1,2k+</strong></li>
-            <li><span>XXL</span> <strong>₹1,5k+</strong></li>
-          </ul>
+        <div class="menu-item">
+          <h3>Acrylic Full Set</h3>
+          <p>Custom length &amp; shape with gel polish finish</p>
+          <span class="price">&#8377;1,200</span>
         </div>
-
-        <div class="menu-category">
-          <h3>Toes</h3>
-          <ul class="price-list">
-            <li><span>Acrylic Extension (with design)</span> <strong>₹500</strong></li>
-            <li><span>Solid Colour (without extension)</span> <strong>₹300</strong></li>
-            <li><span>Nail Paint</span> <strong>Included / Ask</strong></li>
-          </ul>
+        <div class="menu-item">
+          <h3>Acrylic Refill</h3>
+          <p>Cuticle tidy, rebalance &amp; fresh colour</p>
+          <span class="price">&#8377;800</span>
         </div>
-
-        <div class="menu-category">
-          <h3>Stick On</h3>
-          <ul class="price-list">
-            <li><span>Short</span> <strong>₹600+</strong></li>
-            <li><span>Medium</span> <strong>₹700+</strong></li>
-            <li><span>Long</span> <strong>₹800+</strong></li>
-            <li><span>XL</span> <strong>₹1k+</strong></li>
-            <li><span>XXL</span> <strong>₹1,2k+</strong></li>
-          </ul>
+        <div class="menu-item">
+          <h3>Gel Toes</h3>
+          <p>Clean prep, shaping &amp; glossy gel coat</p>
+          <span class="price">&#8377;700</span>
+        </div>
+        <div class="menu-item">
+          <h3>Custom Stick-On Nails</h3>
+          <p>Sized to your nails, reusable set with prep kit</p>
+          <span class="price">&#8377;600</span>
+        </div>
+        <div class="menu-item">
+          <h3>Nail Art / Chrome / Charms</h3>
+          <p>French tips, aura blend, 3D charms or chrome</p>
+          <span class="price">+ &#8377;200</span>
+        </div>
+        <div class="menu-item">
+          <h3>Soak-Off &amp; Removal</h3>
+          <p>Gentle removal &amp; nail strengthening oil</p>
+          <span class="price">&#8377;300</span>
         </div>
       </div>
     </section>
 
-    <!-- 10-IMAGE GALLERY -->
+    <!-- 10-Image Gallery -->
     <section id="gallery" class="card">
-      <h2>Nail Gallery</h2>
-      <p class="section-sub">Click any photo to view full size.</p>
-
+      <h2>Gallery</h2>
       <div class="gallery-grid">
         <figure class="gallery-item">
-          <img src="images/nail 1.jpeg" data-fallbacks="images/nail-1.jpeg,images/nail-1.jpg" alt="Gold Chain & Leopard Stilettos" />
-          <figcaption>Set 01 • Gold Chain &amp; Leopard</figcaption>
+          <img src="images/nail1.jpg" data-fallbacks="images/nail1.jpeg,images/nail1.png,images/1.jpg" alt="Nail Design 1" />
+          <figcaption>Look 1</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 2.jpeg" data-fallbacks="images/nail-2.jpeg,images/nail-2.jpg" alt="Glossy Black & Red Stilettos" />
-          <figcaption>Set 02 • Glossy Black &amp; Red</figcaption>
+          <img src="images/nail2.jpg" data-fallbacks="images/nail2.jpeg,images/nail2.png,images/2.jpg" alt="Nail Design 2" />
+          <figcaption>Look 2</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 3.jpeg" data-fallbacks="images/nail-3.jpeg,images/nail-3.jpg" alt="Classic White French Square" />
-          <figcaption>Set 03 • Classic White French</figcaption>
+          <img src="images/nail3.jpg" data-fallbacks="images/nail3.jpeg,images/nail3.png,images/3.jpg" alt="Nail Design 3" />
+          <figcaption>Look 3</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 4.jpeg" data-fallbacks="images/nail-4.jpeg,images/nail-4.jpg" alt="White French Stilettos with 3D Pink Bows" />
-          <figcaption>Set 04 • French &amp; 3D Pink Bows</figcaption>
+          <img src="images/nail4.jpg" data-fallbacks="images/nail4.jpeg,images/nail4.png,images/4.jpg" alt="Nail Design 4" />
+          <figcaption>Look 4</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 5.jpeg" data-fallbacks="images/nail-5.jpeg,images/nail-5.jpg" alt="Red & White 3D Floral Stilettos" />
-          <figcaption>Set 05 • Red &amp; White 3D Floral</figcaption>
+          <img src="images/nail5.jpg" data-fallbacks="images/nail5.jpeg,images/nail5.png,images/5.jpg" alt="Nail Design 5" />
+          <figcaption>Look 5</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 6.jpeg" data-fallbacks="images/nail-6.jpeg,images/nail-6.jpg" alt="3D Lips, Rhinestones & Pink Square Set" />
-          <figcaption>Set 06 • 3D Lips &amp; Rhinestones</figcaption>
+          <img src="images/nail6.jpg" data-fallbacks="images/nail6.jpeg,images/nail6.png,images/6.jpg" alt="Nail Design 6" />
+          <figcaption>Look 6</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 7.jpeg" data-fallbacks="images/nail-7.jpeg,images/nail-7.jpg" alt="Pink Cherry & Gold Accent Stilettos" />
-          <figcaption>Set 07 • Pink Cherry &amp; Gold</figcaption>
+          <img src="images/nail7.jpg" data-fallbacks="images/nail7.jpeg,images/nail7.png,images/7.jpg" alt="Nail Design 7" />
+          <figcaption>Look 7</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 8.jpeg" data-fallbacks="images/nail-8.jpeg,images/nail-8.jpg" alt="Almond White French Tips" />
-          <figcaption>Set 08 • Almond White French</figcaption>
+          <img src="images/nail8.jpg" data-fallbacks="images/nail8.jpeg,images/nail8.png,images/8.jpg" alt="Nail Design 8" />
+          <figcaption>Look 8</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 9.jpeg" data-fallbacks="images/nail-9.jpeg,images/nail-9.jpg" alt="Red & White Spiderweb Almond Set" />
-          <figcaption>Set 09 • Spiderweb &amp; Red Art</figcaption>
+          <img src="images/nail9.jpg" data-fallbacks="images/nail9.jpeg,images/nail9.png,images/9.jpg" alt="Nail Design 9" />
+          <figcaption>Look 9</figcaption>
         </figure>
         <figure class="gallery-item">
-          <img src="images/nail 10.jpeg" data-fallbacks="images/nail-10.jpeg,images/nail-10.jpg" alt="Cherry Blossom French Stilettos" />
-          <figcaption>Set 10 • Cherry Blossom French</figcaption>
+          <img src="images/nail10.jpg" data-fallbacks="images/nail10.jpeg,images/nail10.png,images/10.jpg" alt="Nail Design 10" />
+          <figcaption>Look 10</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- APPOINTMENT BOOKING -->
+    <!-- Booking Form -->
     <section id="booking" class="card">
       <h2>Book an Appointment</h2>
-      <p class="section-sub">Fill out your details below to send your appointment request via Gmail or WhatsApp.</p>
-
-      <form id="booking-form" class="booking-form">
+      <form id="booking-form">
         <div class="form-row">
           <div class="form-group">
             <label for="client-name">Your Name</label>
-            <input type="text" id="client-name" required placeholder="Enter your name" />
+            <input type="text" id="client-name" placeholder="Enter your name" required />
           </div>
           <div class="form-group">
-            <label for="client-phone">Phone / Instagram Handle</label>
-            <input type="text" id="client-phone" required placeholder="e.g., 9876543210 / @handle" />
+            <label for="client-phone">Phone / Instagram</label>
+            <input type="text" id="client-phone" placeholder="Phone number or @handle" required />
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="service-select">Select Service</label>
-            <select id="service-select" required>
-              <option value="">-- Choose a Service --</option>
-              <optgroup label="Acrylic Set">
-                <option value="Acrylic Set - Short (₹700+)">Short (₹700+)</option>
-                <option value="Acrylic Set - Medium (₹800+)">Medium (₹800+)</option>
-                <option value="Acrylic Set - Long (₹1k+)">Long (₹1k+)</option>
-                <option value="Acrylic Set - Extra Long (₹1,2k+)">Extra Long (₹1,2k+)</option>
-                <option value="Acrylic Set - XXL (₹1,5k+)">XXL (₹1,5k+)</option>
-              </optgroup>
-              <optgroup label="Toes">
-                <option value="Toes - Acrylic Extension with design (₹500)">Acrylic Extension with design (₹500)</option>
-                <option value="Toes - Solid Colour without extension (₹300)">Solid Colour without extension (₹300)</option>
-                <option value="Toes - Nail Paint">Nail Paint</option>
-              </optgroup>
-              <optgroup label="Stick On">
-                <option value="Stick On - Short (₹600+)">Short (₹600+)</option>
-                <option value="Stick On - Medium (₹700+)">Medium (₹700+)</option>
-                <option value="Stick On - Long (₹800+)">Long (₹800+)</option>
-                <option value="Stick On - XL (₹1k+)">XL (₹1k+)</option>
-                <option value="Stick On - XXL (₹1,2k+)">XXL (₹1,2k+)</option>
-              </optgroup>
-            </select>
-          </div>
+        <div class="form-group">
+          <label for="service-select">Service</label>
+          <select id="service-select" required>
+            <option value="Acrylic Full Set (₹1,200)">Acrylic Full Set &mdash; &#8377;1,200</option>
+            <option value="Acrylic Refill (₹800)">Acrylic Refill &mdash; &#8377;800</option>
+            <option value="Gel Toes (₹700)">Gel Toes &mdash; &#8377;700</option>
+            <option value="Custom Stick-On Nails (₹600)">Custom Stick-On Nails &mdash; &#8377;600</option>
+            <option value="Soak-Off &amp; Removal (₹300)">Soak-Off &amp; Removal &mdash; &#8377;300</option>
+          </select>
+        </div>
 
+        <div class="form-row">
           <div class="form-group">
             <label for="appt-date">Preferred Date</label>
             <input type="date" id="appt-date" required />
           </div>
-
           <div class="form-group">
             <label for="appt-time">Preferred Time</label>
             <input type="time" id="appt-time" required />
@@ -170,13 +142,18 @@
         </div>
 
         <div class="form-group">
-          <label for="notes">Design Notes (Shape, Colors, Inspo)</label>
-          <textarea id="notes" rows="3" placeholder="e.g., Set 04 style with pink bows, medium almond shape"></textarea>
+          <label for="notes">Design Notes (Optional)</label>
+          <textarea id="notes" rows="3" placeholder="Shape, length, colour, or nail art details..."></textarea>
+          <p class="field-hint">
+            Have your own inspo picture?
+            <button type="button" id="inspo-pic-btn" class="btn-small">Add &quot;Will Attach Inspo Pic&quot;</button>
+            <span>Attach it right inside WhatsApp or Gmail after sending.</span>
+          </p>
         </div>
 
-        <div class="btn-group">
-          <button type="submit" class="btn-primary">Send Booking via Gmail</button>
-          <button type="button" id="whatsapp-booking-btn" class="btn-whatsapp">Book via WhatsApp</button>
+        <div class="booking-buttons">
+          <button type="button" id="whatsapp-booking-btn" class="btn-primary">Book via WhatsApp</button>
+          <button type="submit" class="btn-secondary">Book via Gmail</button>
         </div>
       </form>
 
@@ -184,21 +161,26 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p><strong>Nicky NailBox</strong> • Hyde Park Pg, Room 9</p>
-    <p>
-      Phone: <a href="tel:8437134259">8437134259</a> •
-      WhatsApp: <a href="https://wa.me/918437134259" target="_blank" rel="noopener">Chat on WhatsApp</a> •
-      Email: <a href="mailto:rwasokanicole8@gmail.com">rwasokanicole8@gmail.com</a> •
-      Instagram: <a href="https://instagram.com/nicky_nailbox" target="_blank" rel="noopener">@nicky_nailbox</a>
-    </p>
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>Location:</strong> <span id="salon-address">Hyde Park Pg, Room 9</span>
+        <button type="button" id="copy-address-btn" class="btn-small">Copy Address</button>
+      </p>
+      <p>
+        Tel: <a href="tel:8437134259">8437134259</a> &bull;
+        Email: <a href="mailto:rwasokanicole8@gmail.com">rwasokanicole8@gmail.com</a> &bull;
+        IG: <a href="https://instagram.com/nicky_nailbox" target="_blank" rel="noopener">@nicky_nailbox</a>
+      </p>
+    </div>
   </footer>
 
-  <!-- Lightbox Modal for Gallery -->
-  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden">
     <span id="lightbox-close" class="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="Expanded Nail Design" />
+    <img id="lightbox-img" src="" alt="Expanded Nail Look" />
     <p id="lightbox-caption"></p>
+    <button type="button" id="use-look-btn" class="btn-primary">Use This Look in Booking</button>
   </div>
 
   <script src="js/script.js"></script>

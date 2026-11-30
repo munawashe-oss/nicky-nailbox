@@ -124,7 +124,6 @@ function buildBookingMessage(data) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Copy Salon Address Button
   const copyAddressBtn = document.getElementById("copy-address-btn");
   const salonAddressEl = document.getElementById("salon-address");
 
@@ -143,14 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Prevent booking dates in the past
   const dateInput = document.getElementById("appt-date");
   if (dateInput) {
-    const today = new Date().toISOString().split("T")[0];
-    dateInput.min = today;
+    dateInput.min = new Date().toISOString().split("T")[0];
   }
 
-  // 3. Automatic image extension fallback
   document.querySelectorAll(".gallery-item img").forEach((img) => {
     const fallbacks = (img.dataset.fallbacks || "")
       .split(",")
@@ -165,7 +161,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Gallery Lightbox Click-to-Zoom
+  const notesInput = document.getElementById("notes");
+  const inspoPicBtn = document.getElementById("inspo-pic-btn");
+  const useLookBtn = document.getElementById("use-look-btn");
+  let activeLookName = "";
+
+  if (inspoPicBtn && notesInput) {
+    inspoPicBtn.addEventListener("click", () => {
+      const tag = "Will attach inspo picture";
+      if (!notesInput.value.includes(tag)) {
+        notesInput.value = notesInput.value.trim()
+          ? `${notesInput.value.trim()} — ${tag}`
+          : tag;
+      }
+      notesInput.focus();
+    });
+  }
+
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
@@ -175,27 +187,35 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", () => {
       const img = item.querySelector("img");
       const caption = item.querySelector("figcaption");
+      activeLookName = caption ? caption.textContent.trim() : "Gallery Look";
       lightboxImg.src = img.currentSrc || img.src;
-      lightboxCaption.textContent = caption ? caption.textContent : "";
+      lightboxCaption.textContent = activeLookName;
       lightbox.classList.remove("hidden");
     });
   });
 
-  if (lightboxClose) {
-    lightboxClose.addEventListener("click", () => {
+  if (useLookBtn && notesInput) {
+    useLookBtn.addEventListener("click", () => {
+      const lookNote = `Inspo from gallery: ${activeLookName}`;
+      if (!notesInput.value.includes(lookNote)) {
+        notesInput.value = notesInput.value.trim()
+          ? `${notesInput.value.trim()} | ${lookNote}`
+          : lookNote;
+      }
       lightbox.classList.add("hidden");
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
     });
   }
 
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", () => lightbox.classList.add("hidden"));
+  }
   if (lightbox) {
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.add("hidden");
-      }
+      if (e.target === lightbox) lightbox.classList.add("hidden");
     });
   }
 
-  // 5. Booking Form -> Gmail or WhatsApp + One-Tap Calendar Link
   const bookingForm = document.getElementById("booking-form");
   const whatsappBtn = document.getElementById("whatsapp-booking-btn");
   const confirmationBox = document.getElementById("booking-confirmation");
@@ -240,8 +260,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (whatsappBtn) {
-    whatsappBtn.addEventListener("click", () => {
-      handleBookingChannel("whatsapp");
-    });
+    whatsappBtn.addEventListener("click", () => handleBookingChannel("whatsapp"));
   }
 });
