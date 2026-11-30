@@ -25,7 +25,7 @@ function formatLocalIcsDateTime(dateStr, timeStr, addHours = 0) {
   );
 }
 
-function buildGoogleCalendarLink({ name, contact, service, date, time, notes }) {
+function buildGoogleCalendarLink({ name, contact, service, date, time, inspoStatus }) {
   const dtStart = formatLocalIcsDateTime(date, time, 0);
   const dtEnd = formatLocalIcsDateTime(date, time, 1);
   const title = `Nicky NailBox: ${name} (${service})`;
@@ -33,7 +33,7 @@ function buildGoogleCalendarLink({ name, contact, service, date, time, notes }) 
     `Client: ${name}`,
     `Phone / IG: ${contact}`,
     `Service: ${service}`,
-    `Notes: ${notes}`
+    `Inspo Photo: ${inspoStatus}`
   ].join("\n");
 
   return (
@@ -45,7 +45,7 @@ function buildGoogleCalendarLink({ name, contact, service, date, time, notes }) 
   );
 }
 
-function downloadCalendarReminder({ name, contact, service, date, time, notes }) {
+function downloadCalendarReminder({ name, contact, service, date, time, inspoStatus }) {
   const dtStart = formatLocalIcsDateTime(date, time, 0);
   const dtEnd = formatLocalIcsDateTime(date, time, 1);
   const dtStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
@@ -55,7 +55,7 @@ function downloadCalendarReminder({ name, contact, service, date, time, notes })
     `Client: ${name}`,
     `Phone / IG: ${contact}`,
     `Service: ${service}`,
-    `Notes: ${notes}`,
+    `Inspo Photo: ${inspoStatus}`,
     `Salon Contact: 8437134259 | ${SALON_GMAIL}`
   ].join("\n");
 
@@ -92,13 +92,20 @@ function downloadCalendarReminder({ name, contact, service, date, time, notes })
 }
 
 function getBookingData() {
+  const inspoInput = document.getElementById("inspo-file");
+  const hasFile = inspoInput && inspoInput.files && inspoInput.files.length > 0;
+  const inspoStatus = hasFile
+    ? `Client selected "${inspoInput.files[0].name}" (attaching photo in chat/email)`
+    : "No inspo picture uploaded";
+
   return {
     name: document.getElementById("client-name").value.trim(),
     contact: document.getElementById("client-phone").value.trim(),
     service: document.getElementById("service-select").value,
     date: document.getElementById("appt-date").value,
     time: document.getElementById("appt-time").value,
-    notes: document.getElementById("notes").value.trim() || "None"
+    inspoStatus,
+    hasFile
   };
 }
 
@@ -114,7 +121,7 @@ function buildBookingMessage(data) {
     `Service: ${data.service}`,
     `Preferred Date: ${data.date}`,
     `Preferred Time: ${data.time}`,
-    `Design Notes: ${data.notes}`,
+    `Inspo Pic: ${data.inspoStatus}`,
     ``,
     `Save to Google Calendar (1-hr reminder):`,
     `${gcalUrl}`,
@@ -124,6 +131,7 @@ function buildBookingMessage(data) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Copy Salon Address
   const copyAddressBtn = document.getElementById("copy-address-btn");
   const salonAddressEl = document.getElementById("salon-address");
 
@@ -142,11 +150,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 2. Prevent past dates
   const dateInput = document.getElementById("appt-date");
   if (dateInput) {
     dateInput.min = new Date().toISOString().split("T")[0];
   }
 
+  // 3. Automatic image extension & folder fallback so your 10 work photos load reliably
   document.querySelectorAll(".gallery-item img").forEach((img) => {
     const fallbacks = (img.dataset.fallbacks || "")
       .split(",")
@@ -161,23 +171,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const notesInput = document.getElementById("notes");
-  const inspoPicBtn = document.getElementById("inspo-pic-btn");
-  const useLookBtn = document.getElementById("use-look-btn");
-  let activeLookName = "";
+  // 4. Inspo Photo Picker & Thumbnail Preview
+  const inspoFileInput = document.getElementById("inspo-file");
+  const inspoPlaceholder = document.getElementById("inspo-placeholder");
+  const inspoPreviewWrap = document.getElementById("inspo-preview-wrap");
+  const inspoPreviewImg = document.getElementById("inspo-preview-img");
+  const inspoFileName = document.getElementById("inspo-file-name");
+  const removeInspoBtn = document.getElementById("remove-inspo-btn");
 
-  if (inspoPicBtn && notesInput) {
-    inspoPicBtn.addEventListener("click", () => {
-      const tag = "Will attach inspo picture";
-      if (!notesInput.value.includes(tag)) {
-        notesInput.value = notesInput.value.trim()
-          ? `${notesInput.value.trim()} — ${tag}`
-          : tag;
-      }
-      notesInput.focus();
+  if (inspoFileInput) {
+    inspoFileInput.addEventListener("change", () => {
+      const file = inspoFileInput.files && inspoFileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        inspoPreviewImg.src = e.target.result;
+        inspoFileName.textContent = file.name;
+        inspoPlaceholder.classList.add("hidden");
+        inspoPreviewWrap.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
     });
   }
 
+  if (removeInspoBtn) {
+    removeInspoBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      inspoFileInput.value = "";
+      inspoPreviewImg.src = "";
+      inspoPreviewWrap.classList.add("hidden");
+      inspoPlaceholder.classList.remove("hidden");
+    });
+  }
+
+  // 5. Lightbox Click-to-Zoom for Our Work
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
@@ -187,25 +216,11 @@ document.addEventListener("DOMContentLoaded", () => {
     item.addEventListener("click", () => {
       const img = item.querySelector("img");
       const caption = item.querySelector("figcaption");
-      activeLookName = caption ? caption.textContent.trim() : "Gallery Look";
       lightboxImg.src = img.currentSrc || img.src;
-      lightboxCaption.textContent = activeLookName;
+      lightboxCaption.textContent = caption ? caption.textContent : "";
       lightbox.classList.remove("hidden");
     });
   });
-
-  if (useLookBtn && notesInput) {
-    useLookBtn.addEventListener("click", () => {
-      const lookNote = `Inspo from gallery: ${activeLookName}`;
-      if (!notesInput.value.includes(lookNote)) {
-        notesInput.value = notesInput.value.trim()
-          ? `${notesInput.value.trim()} | ${lookNote}`
-          : lookNote;
-      }
-      lightbox.classList.add("hidden");
-      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
-    });
-  }
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", () => lightbox.classList.add("hidden"));
@@ -216,6 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 6. Booking Form -> WhatsApp or Gmail + Calendar Reminder
   const bookingForm = document.getElementById("booking-form");
   const whatsappBtn = document.getElementById("whatsapp-booking-btn");
   const confirmationBox = document.getElementById("booking-confirmation");
@@ -235,9 +251,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const whatsappUrl = `https://wa.me/${SALON_WHATSAPP}?text=${encodeURIComponent(messageBody)}`;
 
+    const attachReminder = bookingData.hasFile
+      ? `<br /><strong>Tip:</strong> Tap the paperclip/attach icon in ${channel === "whatsapp" ? "WhatsApp" : "Gmail"} to send your selected inspo photo!`
+      : "";
+
     confirmationBox.innerHTML = `
       <strong>Booking summary ready for ${bookingData.name}!</strong><br />
-      Service: ${bookingData.service} on <strong>${bookingData.date}</strong> at <strong>${bookingData.time}</strong>.<br />
+      Service: ${bookingData.service} on <strong>${bookingData.date}</strong> at <strong>${bookingData.time}</strong>.${attachReminder}<br />
       <a href="${whatsappUrl}" target="_blank" rel="noopener">Open in WhatsApp</a> •
       <a href="${gmailUrl}" target="_blank" rel="noopener">Open in Gmail</a><br />
       <button type="button" id="download-ics-btn" class="btn-secondary">Download 1-Hr Calendar Reminder (.ics)</button>
